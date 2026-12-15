@@ -2,7 +2,7 @@
 
 PowerDash is designed for Linux systems using systemd.
 
-It currently expects an Intel CPU supported by `turbostat` and an NVIDIA GPU supported by `nvidia-smi`.
+It currently expects an Intel or AMD CPU whose package power `turbostat` can read, and an NVIDIA GPU supported by `nvidia-smi`. On AMD, `turbostat` reads package power on Ryzen and EPYC from Zen onwards.
 
 ## 1. Install the requirements
 
@@ -14,7 +14,15 @@ PowerDash needs:
 - turbostat
 - nvidia-smi
 
-On Fedora, `turbostat` is provided by `kernel-tools`:
+`turbostat` comes from a different package depending on the distribution.
+
+On Debian, it is provided by `linux-cpupower`:
+
+```bash
+sudo apt install linux-cpupower
+```
+
+On Fedora, it is provided by `kernel-tools`:
 
 ```bash
 sudo dnf install kernel-tools
@@ -33,6 +41,12 @@ sudo turbostat --quiet --interval 1 --num_iterations 1 --show PkgWatt
 ```
 
 Both commands should return valid power readings before continuing.
+
+If `turbostat` shows no `PkgWatt` value, load the MSR driver and try again:
+
+```bash
+sudo modprobe msr
+```
 
 ## 2. Install the commands
 

@@ -36,10 +36,11 @@ PowerDash currently expects:
 - `awk`
 - `turbostat`
 - `nvidia-smi`
-- An Intel CPU supported by `turbostat`
+- An Intel or AMD CPU whose package power `turbostat` can read
+  (Intel CPUs with RAPL, AMD Ryzen and EPYC from Zen onwards)
 - An NVIDIA GPU supported by `nvidia-smi`
 
-Support for other hardware is not currently implemented.
+AMD and Intel GPUs are not currently supported.
 
 ## How it works
 
